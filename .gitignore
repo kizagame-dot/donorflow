@@ -1,0 +1,43 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environnements virtuels
+venv/
+.venv/
+env/
+ENV/
+
+# Django & Bases de données locales
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Fichiers statiques et médias générés
+staticfiles/
+media/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Tests et couverture
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Éditeurs et Système
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
