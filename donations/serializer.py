@@ -9,22 +9,23 @@ class BaseDonationSerializer(serializers.ModelSerializer):
 
     def get_donor_full_name(self,obj):
         if obj.donor is None:
-            return 'Donor erased !'
+            return "donor_full_name : donor erased"
         return str(obj.donor)
 
-    def validate_amount(self, value):
-        if value == Decimal("0.00"):
-            raise serializers.ValidationError("Invalid amount")
-        return value
+    def validate_amount(self, amount):
+        if amount < Decimal("0.01"):
+            raise serializers.ValidationError("amount : invalid amount")
+        return amount
     
     def validate_donor(self, donor):
         if donor is None:
             return donor
         
         if getattr(donor, "status", "").strip().lower() == "inactive":
-            raise serializers.ValidationError("The donator is inactive")
+            raise serializers.ValidationError("donor_full_name : The donator is inactive")
         return donor
 
+    
 
 
 

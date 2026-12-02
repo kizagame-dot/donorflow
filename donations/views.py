@@ -19,6 +19,10 @@ class DonationViewSet(viewsets.ModelViewSet):
 
         status = self.request.query_params.get('payment_status')
 
+        if min_amount is not None and max_amount is not None:
+            if not min_amount < max_amount:
+                raise ValidationError({"min_amount ,max_amount : Invalide value"}) 
+
         if min_amount is not None:
             try:
                 queryset = queryset.filter(amount__gte=Decimal(min_amount))

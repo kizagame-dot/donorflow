@@ -3,10 +3,19 @@ from decimal import Decimal
 from django.db import models
 from django.core.validators import MinValueValidator
 
-from donors.models import Donor
+from donors.models import Donor, CheckConstraint, Q
 
 
 class Donation(models.Model):
+
+    class Meta:
+        constraints = [
+            CheckConstraint(
+                condition=Q(amount__gte=Decimal("0.01")),
+                name="donation_amount_gte_0_0_01",
+            )
+        ]
+
 
     PAYMENT_STATUS_CHOICE = {
         'Pending' : 'Pending', 

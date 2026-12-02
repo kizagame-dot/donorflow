@@ -3,7 +3,9 @@ from .models import Donor
 from donations.serializer import DonationListSerializer 
 
 class BaseDonorSerializer(serializers.ModelSerializer):
-    pass
+    def validate_email(self, email): 
+        return email.strip().lower()
+
 
 class DonorListSerializer(BaseDonorSerializer):
     class Meta:
@@ -32,5 +34,7 @@ class DonorDetailSerializer(BaseDonorSerializer):
         ]
 
         read_only_fields = ["id", "date_subscription"]
+
+        
 
 
