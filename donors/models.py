@@ -1,12 +1,12 @@
-from django.db import models, UniqueConstraint, Lower
+from django.db import models
  
 
 class Donor(models.Model):
 
     class Meta:
         constraints =[
-            UniqueConstraint(
-                Lower("email"),
+            models.UniqueConstraint(
+                models.functions.Lower("email"),
                 name="unique_lower_email",
             )
         ]
@@ -18,12 +18,12 @@ class Donor(models.Model):
 
     first_name = models.CharField(max_length=30)
     last_name = models.CharField(max_length=30)
-    email = models.EmailField(unique=True)
+    email = models.EmailField()
     phone_number = models.CharField(max_length=32, blank=True)
     address = models.CharField(max_length=100, blank=True)
     date_subscription = models.DateField(auto_now_add=True)
 
-    status = models.TextChoices(max_length=8,choices=STATUS_CHOICES,default='Active')
+    status = models.CharField(max_length=8,choices=STATUS_CHOICES,default='Active')
 
    
 

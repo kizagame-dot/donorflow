@@ -3,15 +3,15 @@ from decimal import Decimal
 from django.db import models
 from django.core.validators import MinValueValidator
 
-from donors.models import Donor, CheckConstraint, Q
+from donors.models import Donor
 
 
 class Donation(models.Model):
 
     class Meta:
         constraints = [
-            CheckConstraint(
-                condition=Q(amount__gte=Decimal("0.01")),
+            models.CheckConstraint(
+                condition=models.Q(amount__gte=Decimal("0.01")),
                 name="donation_amount_gte_0_0_01",
             )
         ]

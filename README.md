@@ -150,3 +150,25 @@ The donation management module and its REST API are being implemented progressiv
 This project is intended to demonstrate practical development skills through the design and implementation of a real-world inspired application.
 
 It provides an opportunity to work with relational data, API architecture, validation rules and Python-based data management in a context inspired by non-profit organizations.
+
+
+
+
+Point	Chapitre	Avancement
+1	Choix de l'architecture et technologies	Terminé
+2	Création de la base PostgreSQL	Terminé
+3	Configuration Django	Terminé
+4	Initialisation et migrations	Terminé
+5	Modèles Donor et Donation	Terminé
+6	Relations et contraintes	Terminé
+7	Serializers et API REST	En cours
+8	CRUD et logique métier	En cours
+9	Authentification, utilisateurs et rôles	À suivre
+10	API Keys et accès externes	À suivre
+11	Tests API avec Postman	À suivre
+12	Tests automatisés Django	À suivre
+13	Dashboard et statistiques	À faire
+14	Import CSV et nettoyage des données	À faire
+15	Segmentation des donateurs	À faire
+16	Export et rapports	À faire
+17	Documentation et finalisation GitHub	À faire
